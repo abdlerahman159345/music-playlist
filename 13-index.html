@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="pageTitle">Music Playlist</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <button id="lang" class="lang" type="button">عربي</button>
+    <h1 data-i18n="heading">Music Playlist</h1>
+    <p class="sub" data-i18n="sub">A playlist built on a doubly linked list</p>
+
+    <div class="player">
+      <div class="now-label" data-i18n="nowPlaying">Now playing</div>
+      <div id="title" class="title">Nothing yet</div>
+      <div id="artist" class="artist">Add a song to start</div>
+
+      <div class="bar"><div id="fill" class="fill"></div></div>
+      <div class="times"><span id="elapsed">0:00</span><span id="total">0:00</span></div>
+
+      <div class="controls">
+        <button id="prev" data-i18n-title="prev" title="Previous">&#9198;</button>
+        <button id="play" class="big" data-i18n-title="playPause" title="Play / Pause">&#9654;</button>
+        <button id="next" data-i18n-title="next" title="Next">&#9197;</button>
+      </div>
+      <div id="position" class="position"></div>
+    </div>
+
+    <form id="add-form" class="add-form">
+      <input id="in-title" data-i18n-ph="songTitle" placeholder="Song title" required>
+      <input id="in-artist" data-i18n-ph="artist" placeholder="Artist" required>
+      <input id="in-min" type="number" min="0" max="99" data-i18n-ph="min" placeholder="min" required>
+      <input id="in-sec" type="number" min="0" max="59" data-i18n-ph="sec" placeholder="sec" required>
+      <button type="submit" data-i18n="add">Add</button>
+      <button type="button" id="add-next" data-i18n="playNext">Play next</button>
+    </form>
+
+    <div class="list-header">
+      <span id="count">0 songs</span>
+      <button id="shuffle" class="small" data-i18n="shuffle">Shuffle</button>
+    </div>
+    <ul id="list" class="list"></ul>
+
+    <p class="note" data-i18n="note">This is a demo, no real audio is played. The progress bar just counts the song's length.</p>
+  </div>
+
+  <script src="i18n.js"></script>
+  <script src="playlist.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+
